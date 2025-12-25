@@ -1,0 +1,240 @@
+<div class="flex min-h-screen bg-gray-50">
+  <app-sidebar></app-sidebar>
+
+
+  <div class="flex-1 p-8">
+    <h1 class="text-3xl font-semibold text-gray-900 mb-8">Settings</h1>
+
+    <div class="max-w-6xl space-y-6">
+      <div class="bg-white border-b-2 border-gray-200 p-6">
+        <div class="mb-2">
+          <h2 class="text-lg font-semibold text-gray-900">Initiation Day</h2>
+          <p class="text-sm text-gray-500">Disbursement initiation date (Day of the month)</p>
+        </div>
+
+        @if (editingInitiation()) {
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <button (click)="decrementDay('initiation')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+
+            <span class="text-2xl font-semibold text-gray-900 w-12 text-center">{{ initiationDay() }}</span>
+
+            <button (click)="incrementDay('initiation')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button (click)="saveChanges()"
+            class="ml-auto h-[34px] px-4 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 flex items-center gap-2">
+            <span class="text-sm font-medium">Save Changes</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 12l5 5l10 -10" />
+              <path d="M2 12l5 5m5 -5l5 -5" />
+            </svg>
+          </button>
+        </div>
+        } @else {
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-semibold text-gray-900">{{ initiationDay() }}</span>
+          <button (click)="startEditing('initiation')"
+            class="flex items-center gap-2 text-cyan-600 text-sm font-medium bg-[#F0F9FF] hover:bg-[#E6F4FF] px-3 py-2 rounded-lg">
+            Edit
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+              </path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+
+      <div class="bg-white border-b-2 border-gray-200 p-6">
+        <div class="mb-2">
+          <h2 class="text-lg font-semibold text-gray-900">Commencement Day</h2>
+          <p class="text-sm text-gray-500">Disbursement first date (Day of the month)</p>
+        </div>
+
+        @if (editingCommencement()) {
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <button (click)="decrementDay('commencement')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <span class="text-2xl font-semibold text-gray-900 w-12 text-center">{{ commencementDay() }}</span>
+            <button (click)="incrementDay('commencement')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+          <button (click)="saveChanges()"
+            class="ml-auto h-[34px] px-4 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 flex items-center gap-2">
+            <span class="text-sm font-medium">Save Changes</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 12l5 5l10 -10" />
+              <path d="M2 12l5 5m5 -5l5 -5" />
+            </svg>
+          </button>
+        </div>
+        } @else {
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-semibold text-gray-900">{{ commencementDay() }}</span>
+          <button (click)="startEditing('commencement')"
+            class="flex items-center gap-2 text-cyan-600 text-sm font-medium bg-[#F0F9FF] hover:bg-[#E6F4FF] px-3 py-2 rounded-lg">
+            Edit
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+              </path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+
+      <div class="bg-white border-b-2 border-gray-200 p-6">
+        <div class="mb-2">
+          <h2 class="text-lg font-semibold text-gray-900">End Day</h2>
+          <p class="text-sm text-gray-500">Disbursement last date (Day of the month)</p>
+        </div>
+
+        @if (editingEnd()) {
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <button (click)="decrementDay('end')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <span class="text-2xl font-semibold text-gray-900 w-12 text-center">{{ endDay() }}</span>
+            <button (click)="incrementDay('end')"
+              class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+          <button (click)="saveChanges()"
+            class="ml-auto h-[34px] px-4 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 flex items-center gap-2">
+            <span class="text-sm font-medium">Save Changes</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 12l5 5l10 -10" />
+              <path d="M2 12l5 5m5 -5l5 -5" />
+            </svg>
+          </button>
+        </div>
+        } @else {
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-semibold text-gray-900">{{ endDay() }}</span>
+          <button (click)="startEditing('end')"
+            class="flex items-center gap-2 text-cyan-600 text-sm font-medium bg-[#F0F9FF] hover:bg-[#E6F4FF] px-3 py-2 rounded-lg">
+            Edit
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+              </path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+
+      <div class="bg-white border-b-2 border-gray-200 p-6">
+        <div class="mb-2">
+          <h2 class="text-lg font-semibold text-gray-900">Notification Channel</h2>
+          <p class="text-sm text-gray-500">Channel used to receive major notification (email or slack)</p>
+        </div>
+
+        @if (editingNotification()) {
+        <div class="space-y-4">
+          <div class="relative w-[150px]">
+            <select [value]="tempNotificationChannel" (change)="tempNotificationChannel = $any($event).target.value"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg appearance-none bg-white text-gray-900">
+              <option value="email">Email</option>
+              <option value="slack">Slack</option>
+            </select>
+            <svg class="w-4 h-4 absolute right-3 top-3 text-gray-400 pointer-events-none" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+
+          @if (tempNotificationChannel === 'email') {
+          <div class="space-y-3 max-w-md">
+            <p class="text-sm text-gray-700">Enter the email you want to add</p>
+
+            @for (email of tempEmails; track email; let i = $index) {
+            <div class="flex items-center gap-2 text-sm text-gray-700 bg-gray-50 px-3 py-2 rounded">
+              <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+              <span class="flex-1">{{ email }}</span>
+              <button (click)="removeEmail(i)" class="text-gray-400 hover:text-gray-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+            }
+
+            <input type="email" [value]="tempNewEmail()" (input)="tempNewEmail.set($any($event).target.value)"
+              (keyup.enter)="addEmail()" placeholder="Enter email"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg" />
+
+            <button (click)="addEmail()"
+              class="flex items-center gap-2 text-cyan-600 text-sm font-medium  hover:bg-[#E6F4FF] px-3 py-2 rounded-lg">
+              + Add more
+            </button>
+          </div>
+          }
+
+          <button (click)="saveChanges()"
+            class="ml-auto h-[34px] px-4 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 flex items-center gap-2">
+            <span class="text-sm font-medium">Save Changes</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 12l5 5l10 -10" />
+              <path d="M2 12l5 5m5 -5l5 -5" />
+            </svg>
+          </button>
+        </div>
+        } @else {
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-semibold text-gray-900 capitalize">{{ notificationChannel() }}</span>
+          <button (click)="startEditing('notification')"
+            class="flex items-center gap-2 text-cyan-600 text-sm font-medium bg-[#F0F9FF] hover:bg-[#E6F4FF] px-3 py-2 rounded-lg">
+            Edit
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+              </path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+@if (showSuccess()) {
+<app-success-notification [message]="message" [subText]="subText"
+  (closed)="closeSuccessToast()"></app-success-notification>
+}
